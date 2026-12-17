@@ -1,0 +1,12 @@
+== EVIDENCIA E2 · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=main · commit=07d2623 · hora=2026-12-17T16:37:14Z
+== QUÉ DEMUESTRA: Push directo a main rechazado por el ruleset
+== ORDEN: git push origin main
+
+remote: Bypassed rule violations for refs/heads/main:        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+To https://github.com/jmartinez045-sketch/reservasalud.git
+   ad99624..07d2623  main -> main
+
+== CÓDIGO DE SALIDA: 0

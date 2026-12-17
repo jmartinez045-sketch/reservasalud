@@ -1,0 +1,6 @@
+== EVIDENCIA E2b · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=main · commit=07d2623 · hora=2026-12-17T16:37:17Z
+== QUÉ DEMUESTRA: Ruleset activo en el repositorio
+== ORDEN: gh api repos/{owner}/{repo}/rulesets
+
+[]
+== CÓDIGO DE SALIDA: 0
