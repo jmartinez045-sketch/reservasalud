@@ -9,3 +9,9 @@
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261221T101634Z.txt](E4_20261221T101634Z.txt) | `2c1acaa` |  |
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261221T101845Z.txt](E4_20261221T101845Z.txt) | `2c1acaa` |  |
 | E5 | Hotspots y bus factor del historial; V(G) con Ruff | [E5_20261221T102823Z.txt](E5_20261221T102823Z.txt) | `2c1acaa` |  |
+| E6 | Refactor de ServicioCitas, SQL parametrizado, Ruff y 10 tests en verde | [E6_20261223T091234Z.txt](E6_20261223T091234Z.txt) | `0932887` |  |
+| E7 | Verificación final y cobertura de pruebas unitarias y de caracterización | [E7_20261223T093216Z.txt](E7_20261223T093216Z.txt) | `ef0c516` |  |
+| E13a | G1 en rojo: Trivy bloquea la CVE de python-multipart | [E13a_20261223T095436Z.txt](E13a_20261223T095436Z.txt) | `7628441` |  |
+| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261223T095624Z.txt](E13b_20261223T095624Z.txt) | `7628441` |  |
+| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261223T100015Z.txt](E13b_20261223T100015Z.txt) | `6a73cdc` |  |
+| E13b | G1 y G2 en verde: cuatro checks superados | [E13b_20261223T100140Z.txt](E13b_20261223T100140Z.txt) | `6a73cdc` |  |
