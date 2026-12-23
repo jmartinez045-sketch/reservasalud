@@ -1,0 +1,6 @@
+== EVIDENCIA E4 · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=docs/bitacora-sesion-1 · commit=2c1acaa · hora=2026-12-21T10:16:34Z
+== QUÉ DEMUESTRA: Línea base de SonarQube Cloud en main
+== ORDEN: curl -s https://sonarcloud.io/api/measures/component?component=$CLAVE&metricKeys=ncloc,sqale_index,sqale_debt_ratio,sqale_rating,vulnerabilities,security_hotspots,duplicated_lines_density
+
+{"errors":[{"msg":"Component key \u0027$CLAVE\u0027 not found"}]}
+== CÓDIGO DE SALIDA: 0

@@ -26,3 +26,27 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
+
+# Arquitectura como prueba (Parte H)
+[tool.importlinter]
+root_packages = ["citas_api"]
+include_external_packages = true
+
+# Pendiente de crear capas citas_api.api / citas_api.adaptadores / citas_api.aplicacion (Parte G)
+# [[tool.importlinter.contracts]]
+# name = "Capas: api > adaptadores > aplicacion > dominio"
+# type = "layers"
+# layers = ["citas_api.api", "citas_api.adaptadores", "citas_api.aplicacion", "citas_api.dominio"]
+
+[[tool.importlinter.contracts]]
+name = "El dominio no conoce frameworks ni infraestructura"
+type = "forbidden"
+source_modules = ["citas_api.dominio"]
+forbidden_modules = ["fastapi", "starlette", "pydantic", "sqlalchemy", "psycopg", "smtplib", "httpx"]
+
+# Pendiente de crear citas_api.aplicacion (Parte G)
+# [[tool.importlinter.contracts]]
+# name = "Los casos de uso solo hablan con puertos, no con tecnología"
+# type = "forbidden"
+# source_modules = ["citas_api.aplicacion"]
+# forbidden_modules = ["fastapi", "starlette", "sqlalchemy", "psycopg", "smtplib"]
