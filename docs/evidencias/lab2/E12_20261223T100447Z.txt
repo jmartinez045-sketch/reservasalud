@@ -1,0 +1,7 @@
+== EVIDENCIA E12 · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=ci/gates-go-g2 · commit=a56c7a2 · hora=2026-12-23T10:04:47Z
+== QUÉ DEMUESTRA: Registro de cierre parcial (trabajo en solitario)
+== ORDEN: echo CHECK_E12_OK
+
+CHECK_E12_OK
+
+== CÓDIGO DE SALIDA: 0

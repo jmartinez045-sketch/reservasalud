@@ -1,0 +1,22 @@
+== EVIDENCIA E15 · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=ci/gates-go-g2 · commit=a56c7a2 · hora=2026-12-23T10:02:25Z
+== QUÉ DEMUESTRA: Cierre Lab 2 v1.0.0 y verificacion final
+== ORDEN: bash -c gh release view v1.0.0; git status -s
+
+title:	v1.0.0
+tag:	v1.0.0
+draft:	false
+prerelease:	false
+author:	jmartinez045-sketch
+created:	2026-12-23T10:02:20Z
+published:	2026-12-23T10:02:24Z
+url:	https://github.com/jmartinez045-sketch/reservasalud/releases/tag/v1.0.0
+--
+## What's Changed
+* chore: activar la plantilla de Pull Request by @jmartinez045-sketch in https://github.com/jmartinez045-sketch/reservasalud/pull/2
+* ci/dependabot by @jmartinez045-sketch in https://github.com/jmartinez045-sketch/reservasalud/pull/4
+
+
+**Full Changelog**: https://github.com/jmartinez045-sketch/reservasalud/commits/v1.0.0
+?? docs/evidencias/lab2/E15_20261223T100225Z.txt
+
+== CÓDIGO DE SALIDA: 0
