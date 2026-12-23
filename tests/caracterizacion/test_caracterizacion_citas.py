@@ -81,10 +81,10 @@ def test_historial_por_telefono_y_comportamiento_heredado_inyeccion(cliente):
     assert len(citas) == 1
     assert citas[0]["estado"] == "activa"
 
-    # Caracterización del fallo heredado: devuelve datos sin filtrar por paciente
+    # Tras parametrizar historial, la inyección SQL no devuelve citas de terceros
     r_sqli = cliente.get("/pacientes/x'%20OR%20'1'='1/citas")
     assert r_sqli.status_code == 200
-    assert len(r_sqli.json()) >= 1
+    assert r_sqli.json() == []
 
 
 def test_cancelar_cita_valida_envia_sms_y_rechaza_repetir(cliente, buzon_sms):

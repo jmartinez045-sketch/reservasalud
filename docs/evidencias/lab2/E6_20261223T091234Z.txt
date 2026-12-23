@@ -1,0 +1,29 @@
+== EVIDENCIA E6 · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=lab2/sesiones-2-3 · commit=0932887 · hora=2026-12-23T09:12:34Z
+== QUÉ DEMUESTRA: Refactor de ServicioCitas, SQL parametrizado, Ruff y 10 tests en verde
+== ORDEN: bash -c ruff check src && ruff check src --select C901 --config 'lint.mccabe.max-complexity=5' --output-format concise && pytest -v
+
+All checks passed!
+All checks passed!
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/elcorrihuela/reservasalud/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/elcorrihuela/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.15.1, anyio-4.16.0, cov-7.1.0
+collecting ... collected 10 items
+
+tests/caracterizacion/test_caracterizacion_citas.py::test_reservar_cardiologia_duracion_45_min_y_sms PASSED [ 10%]
+tests/caracterizacion/test_caracterizacion_citas.py::test_reservar_rechaza_fin_de_semana_y_telefono_invalido PASSED [ 20%]
+tests/caracterizacion/test_caracterizacion_citas.py::test_reservar_llena_franja_y_devuelve_409_cuando_no_hay_libres PASSED [ 30%]
+tests/caracterizacion/test_caracterizacion_citas.py::test_historial_por_telefono_y_comportamiento_heredado_inyeccion PASSED [ 40%]
+tests/caracterizacion/test_caracterizacion_citas.py::test_cancelar_cita_valida_envia_sms_y_rechaza_repetir PASSED [ 50%]
+tests/caracterizacion/test_caracterizacion_citas.py::test_cancelar_inexistente_devuelve_404 PASSED [ 60%]
+tests/caracterizacion/test_ejemplo_reservar.py::test_reservar_dermatologia_asigna_primer_profesional_y_envia_sms PASSED [ 70%]
+tests/unitarios/test_reglas_servicio_citas.py::test_normalizar_telefono_limpia_espacios_y_rechaza_cortos PASSED [ 80%]
+tests/unitarios/test_reglas_servicio_citas.py::test_validar_y_calcular_fin_cardiologia_45_min PASSED [ 90%]
+tests/unitarios/test_reglas_servicio_citas.py::test_validar_cancelacion_regla_24_horas PASSED [100%]
+
+============================== 10 passed in 3.78s ==============================
+
+== CÓDIGO DE SALIDA: 0

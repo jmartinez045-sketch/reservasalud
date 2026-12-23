@@ -1,16 +1,15 @@
-"""Servicio de citas de ReservaSalud (versión 0.9, heredada).
-
-Lo escribió el equipo fundador en un fin de semana para la demo con la
-clínica piloto. Funciona y está en producción, pero nadie se atreve a tocarlo.
-"""
+"""Servicio de citas de ReservaSalud (refactorizado: puertos, V(G) y SQL seguro)."""
 
 import os
 import smtplib
+from collections.abc import Callable
 from datetime import datetime, time, timedelta
 from email.message import EmailMessage
+from typing import Any
 
 from fastapi import HTTPException
 from sqlalchemy import create_engine, text
+from sqlalchemy.engine import Engine
 
 DURACIONES = {"cardiologia": 45, "dermatologia": 30, "medicina_general": 30}
 
@@ -25,17 +24,100 @@ PROFESIONALES = [
     ("Dr. Sergio Prieto", "medicina_general"),
 ]
 
+NotificadorSMS = Callable[[str, str, str], None]
+Reloj = Callable[[], datetime]
+
+
+def normalizar_telefono(telefono: str) -> str:
+    """Limpia espacios y valida formato telefónico básico."""
+    tel = telefono.replace(" ", "")
+    numero = tel.lstrip("+")
+    if not numero.isdigit() or len(numero) < 9:
+        raise HTTPException(status_code=422, detail="Teléfono no válido")
+    return tel
+
+
+def _validar_inicio(inicio: datetime, ahora: datetime) -> None:
+    if inicio < ahora:
+        raise HTTPException(status_code=422, detail="No se puede reservar en el pasado")
+    if inicio.weekday() >= 5:
+        raise HTTPException(status_code=422, detail="La consulta no abre en fin de semana")
+    if inicio.minute % 15 != 0 or inicio.second != 0:
+        raise HTTPException(status_code=422, detail="Las citas empiezan cada 15 minutos")
+    if inicio.time() < time(8, 0) or inicio.time() > time(19, 30):
+        raise HTTPException(status_code=422, detail="Fuera del horario de consulta")
+
+
+def validar_y_calcular_fin(
+    datos: dict[str, Any], ahora: datetime
+) -> tuple[str, str, datetime, datetime]:
+    """Valida los campos de una reserva y devuelve (esp, tel, inicio, fin)."""
+    esp = datos.get("especialidad")
+    if esp not in DURACIONES:
+        raise HTTPException(status_code=422, detail="Especialidad desconocida")
+    if not datos.get("paciente") or not datos.get("telefono"):
+        raise HTTPException(status_code=422, detail="Faltan datos del paciente")
+
+    tel = normalizar_telefono(datos["telefono"])
+    try:
+        inicio = datetime.fromisoformat(datos.get("inicio", ""))
+    except ValueError:
+        raise HTTPException(status_code=422, detail="Fecha no válida") from None
+
+    _validar_inicio(inicio, ahora)
+    fin = inicio + timedelta(minutes=DURACIONES[esp])
+    return esp, tel, inicio, fin
+
+
+def _crear_notificador_smtp(host: str, port: int) -> NotificadorSMS:
+    def _enviar(destinatario: str, asunto: str, cuerpo: str) -> None:
+        msg = EmailMessage()
+        msg["From"] = "avisos@reservasalud.test"
+        msg["To"] = destinatario
+        msg["Subject"] = asunto
+        msg.set_content(cuerpo)
+        with smtplib.SMTP(host, port, timeout=10) as smtp:
+            smtp.send_message(msg)
+
+    return _enviar
+
+
+def _validar_cancelacion(fila: Any, ahora: datetime) -> None:
+    if fila is None:
+        raise HTTPException(status_code=404, detail="La cita no existe")
+    if fila.estado != "activa":
+        raise HTTPException(status_code=409, detail="La cita ya estaba cancelada")
+    if fila.inicio < ahora:
+        raise HTTPException(status_code=409, detail="La cita ya ha pasado")
+    if fila.inicio - ahora < timedelta(hours=24):
+        raise HTTPException(
+            status_code=409, detail="Solo se puede cancelar con 24 horas de antelación"
+        )
+
 
 class ServicioCitas:
-    def __init__(self):
-        url = os.environ.get(
-            "DATABASE_URL",
-            "postgresql+psycopg://reservasalud:reservasalud@localhost:15432/reservasalud",
+    def __init__(
+        self,
+        engine: Engine | None = None,
+        reloj: Reloj | None = None,
+        notificador: NotificadorSMS | None = None,
+        crear_esquema: bool = True,
+    ):
+        if engine is None:
+            url = os.environ.get(
+                "DATABASE_URL",
+                "postgresql+psycopg://reservasalud:reservasalud@localhost:15432/reservasalud",
+            )
+            engine = create_engine(url)
+        self.engine = engine
+        self.reloj: Reloj = reloj or datetime.now
+        smtp_host = os.environ.get("SMTP_HOST", "localhost")
+        smtp_port = int(os.environ.get("SMTP_PORT", "11025"))
+        self.notificador: NotificadorSMS = notificador or _crear_notificador_smtp(
+            smtp_host, smtp_port
         )
-        self.engine = create_engine(url)
-        self.smtp_host = os.environ.get("SMTP_HOST", "localhost")
-        self.smtp_port = int(os.environ.get("SMTP_PORT", "11025"))
-        self.crear_tablas()
+        if crear_esquema:
+            self.crear_tablas()
 
     def crear_tablas(self):
         with self.engine.begin() as conn:
@@ -65,30 +147,8 @@ class ServicioCitas:
                     )
 
     def reservar(self, datos):
-        esp = datos.get("especialidad")
-        if esp not in DURACIONES:
-            raise HTTPException(status_code=422, detail="Especialidad desconocida")
-        if not datos.get("paciente") or not datos.get("telefono"):
-            raise HTTPException(status_code=422, detail="Faltan datos del paciente")
-        tel = datos["telefono"].replace(" ", "")
-        if not tel.lstrip("+").isdigit() or len(tel.lstrip("+")) < 9:
-            raise HTTPException(status_code=422, detail="Teléfono no válido")
-        try:
-            inicio = datetime.fromisoformat(datos.get("inicio", ""))
-        except ValueError:
-            raise HTTPException(status_code=422, detail="Fecha no válida")
-        if inicio < datetime.now():
-            raise HTTPException(status_code=422, detail="No se puede reservar en el pasado")
-        if inicio.weekday() >= 5:
-            raise HTTPException(status_code=422, detail="La consulta no abre en fin de semana")
-        if inicio.minute % 15 != 0 or inicio.second != 0:
-            raise HTTPException(status_code=422, detail="Las citas empiezan cada 15 minutos")
-        if inicio.time() < time(8, 0) or inicio.time() > time(19, 30):
-            raise HTTPException(status_code=422, detail="Fuera del horario de consulta")
-        if esp == "cardiologia":
-            fin = inicio + timedelta(minutes=45)
-        else:
-            fin = inicio + timedelta(minutes=30)
+        ahora = self.reloj()
+        esp, tel, inicio, fin = validar_y_calcular_fin(datos, ahora)
 
         with self.engine.begin() as conn:
             profs = conn.execute(
@@ -114,23 +174,22 @@ class ServicioCitas:
                     "INSERT INTO citas (profesional_id, paciente, telefono, especialidad,"
                     " inicio, fin) VALUES (:p, :pa, :t, :e, :i, :f) RETURNING id"
                 ),
-                {"p": elegido.id, "pa": datos["paciente"], "t": tel, "e": esp,
-                 "i": inicio, "f": fin},
+                {
+                    "p": elegido.id,
+                    "pa": datos["paciente"],
+                    "t": tel,
+                    "e": esp,
+                    "i": inicio,
+                    "f": fin,
+                },
             ).scalar()
 
-        # Aviso por SMS: la pasarela convierte cada correo en un SMS al número del destinatario
-        msg = EmailMessage()
-        msg["From"] = "avisos@reservasalud.test"
-        msg["To"] = tel.lstrip("+") + "@sms.reservasalud.test"
-        msg["Subject"] = "Cita confirmada"
-        msg.set_content(
-            "ReservaSalud: cita de " + esp + " el " + inicio.strftime("%d/%m/%Y")
-            + " a las " + inicio.strftime("%H:%M") + " con " + elegido.nombre
-            + ". Ref. " + str(nuevo_id)
+        destinatario = tel.lstrip("+") + "@sms.reservasalud.test"
+        cuerpo = (
+            f"ReservaSalud: cita de {esp} el {inicio.strftime('%d/%m/%Y')}"
+            f" a las {inicio.strftime('%H:%M')} con {elegido.nombre}. Ref. {nuevo_id}"
         )
-        s = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=10)
-        s.send_message(msg)
-        s.quit()
+        self.notificador(destinatario, "Cita confirmada", cuerpo)
 
         return {
             "id": nuevo_id,
@@ -141,37 +200,24 @@ class ServicioCitas:
         }
 
     def cancelar(self, cita_id):
+        ahora = self.reloj()
         with self.engine.begin() as conn:
             fila = conn.execute(
                 text("SELECT id, telefono, especialidad, inicio, estado FROM citas WHERE id = :id"),
                 {"id": cita_id},
             ).first()
-            if fila is None:
-                raise HTTPException(status_code=404, detail="La cita no existe")
-            if fila.estado != "activa":
-                raise HTTPException(status_code=409, detail="La cita ya estaba cancelada")
-            if fila.inicio < datetime.now():
-                raise HTTPException(status_code=409, detail="La cita ya ha pasado")
-            if fila.inicio - datetime.now() < timedelta(hours=24):
-                raise HTTPException(
-                    status_code=409, detail="Solo se puede cancelar con 24 horas de antelación"
-                )
+            _validar_cancelacion(fila, ahora)
             conn.execute(
                 text("UPDATE citas SET estado = 'cancelada' WHERE id = :id"), {"id": cita_id}
             )
 
-        msg = EmailMessage()
-        msg["From"] = "avisos@reservasalud.test"
-        msg["To"] = fila.telefono.lstrip("+") + "@sms.reservasalud.test"
-        msg["Subject"] = "Cita cancelada"
-        msg.set_content(
-            "ReservaSalud: se ha cancelado su cita de " + fila.especialidad + " del "
-            + fila.inicio.strftime("%d/%m/%Y") + " a las " + fila.inicio.strftime("%H:%M")
-            + ". Ref. " + str(cita_id)
+        destinatario = fila.telefono.lstrip("+") + "@sms.reservasalud.test"
+        cuerpo = (
+            f"ReservaSalud: se ha cancelado su cita de {fila.especialidad} del"
+            f" {fila.inicio.strftime('%d/%m/%Y')} a las {fila.inicio.strftime('%H:%M')}."
+            f" Ref. {cita_id}"
         )
-        s = smtplib.SMTP(self.smtp_host, self.smtp_port, timeout=10)
-        s.send_message(msg)
-        s.quit()
+        self.notificador(destinatario, "Cita cancelada", cuerpo)
 
     def historial(self, telefono):
         tel = telefono.replace(" ", "")
@@ -179,8 +225,9 @@ class ServicioCitas:
             filas = conn.execute(
                 text(
                     "SELECT id, profesional_id, especialidad, inicio, fin, estado FROM citas"
-                    f" WHERE telefono = '{tel}' ORDER BY inicio"
-                )
+                    " WHERE telefono = :tel ORDER BY inicio"
+                ),
+                {"tel": tel},
             ).all()
             resultado = []
             for f in filas:
