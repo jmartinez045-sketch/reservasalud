@@ -1,6 +1,6 @@
 """Pruebas de caracterización adicionales: fijan el comportamiento heredado actual."""
 
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 from tests.caracterizacion.conftest import dia_laborable, solicitud
 
