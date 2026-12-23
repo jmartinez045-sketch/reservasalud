@@ -1,0 +1,14 @@
+== EVIDENCIA E3 · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=docs/bitacora-sesion-1 · commit=2c1acaa · hora=2026-12-17T17:07:07Z
+== QUÉ DEMUESTRA: Reserva creada, historial y SMS en Mailpit
+== ORDEN: bash -c curl -s -X POST localhost:18000/citas -H "content-type: application/json" -d "{\"paciente\":\"PacienteA\",\"telefono\":\"+34 600 111 222\",\"especialidad\":\"dermatologia\",\"inicio\":\"2026-12-25T10:00:00\"}"; echo; curl -s localhost:18000/pacientes/34600111222/citas; echo; curl -s localhost:18025/api/v1/messages | python3 -m json.tool | grep -E "\"(Address|Snippet)\""
+
+{"id":2,"profesional":"Dra. Elena Vidal","especialidad":"dermatologia","inicio":"2026-12-25T10:00:00","fin":"2026-12-25T10:30:00"}
+[]
+                "Address": "avisos@reservasalud.test"
+                    "Address": "34600111222@sms.reservasalud.test"
+            "Snippet": "ReservaSalud: cita de dermatologia el 25/12/2026 a las 10:00 con Dra. Elena Vidal. Ref. 2"
+                "Address": "avisos@reservasalud.test"
+                    "Address": "34600111222@sms.reservasalud.test"
+            "Snippet": "ReservaSalud: cita de dermatologia el 25/12/2026 a las 10:00 con Dr. Pablo Santos. Ref. 1"
+
+== CÓDIGO DE SALIDA: 0
