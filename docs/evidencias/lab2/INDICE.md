@@ -20,3 +20,5 @@
 | E12a | G0: Gitleaks bloquea un token GitHub sintético en el hook de pre-commit | [E12a_20261227T154444Z.txt](E12a_20261227T154444Z.txt) | `ca721fe` |  |
 | E12b | G0: import-linter bloquea una dependencia prohibida del dominio | [E12b_20261227T154136Z.txt](E12b_20261227T154136Z.txt) | `ca721fe` |  |
 | E14a | G1: Semgrep detecta SQL construido con un f-string en un fixture temporal | [E14a_20261227T154257Z.txt](E14a_20261227T154257Z.txt) | `ca721fe` |  |
+| E9 | Refactor final: commits en la rama, servicio monolítico ausente y caracterización verde | [E9_20261227T162259Z.txt](E9_20261227T162259Z.txt) | `661799b` |  |
+| E11 | Capas hexagonales y tres contratos de arquitectura en verde | [E11_20261227T162305Z.txt](E11_20261227T162305Z.txt) | `661799b` |  |

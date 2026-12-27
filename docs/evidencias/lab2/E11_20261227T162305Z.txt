@@ -1,0 +1,47 @@
+== EVIDENCIA E11 · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=chore/lab2-cierre · commit=661799b · hora=2026-12-27T16:23:05Z
+== QUÉ DEMUESTRA: Capas hexagonales y tres contratos de arquitectura en verde
+== ORDEN: env PATH=/home/elcorrihuela/reservasalud/.venv/bin:/home/elcorrihuela/.local/bin:/home/elcorrihuela/.nvm/versions/node/v22.23.5/bin:/home/elcorrihuela/oracle/sqlcl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/Common Files/Oracle/Java/javapath:/mnt/c/Program Files (x86)/Common Files/Oracle/Java/java8path:/mnt/c/Program Files (x86)/Common Files/Oracle/Java/javapath:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/nodejs/:/mnt/c/Program Files/dotnet/:/mnt/c/Users/pepem/.local/bin:/mnt/c/Users/pepem/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/pepem/AppData/Roaming/npm:/mnt/c/Users/pepem/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/Users/pepem/AppData/Local/Programs/DockerDesktop/resources/bin:/mnt/c/Users/pepem/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim:/snap/bin:/home/elcorrihuela/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node_modules/@vscode/ripgrep-universal/bin/linux-x64:/home/elcorrihuela/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node_modules/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64 bash -c find src/citas_api -maxdepth 2 -type f | sort; lint-imports
+
+src/citas_api/__init__.py
+src/citas_api/__pycache__/__init__.cpython-312.pyc
+src/citas_api/__pycache__/main.cpython-312.pyc
+src/citas_api/__pycache__/servicio_citas.cpython-312.pyc
+src/citas_api/adaptadores/__init__.py
+src/citas_api/adaptadores/notificacion.py
+src/citas_api/adaptadores/persistencia.py
+src/citas_api/api/__init__.py
+src/citas_api/api/main.py
+src/citas_api/aplicacion/__init__.py
+src/citas_api/aplicacion/puertos.py
+src/citas_api/aplicacion/servicio_citas.py
+src/citas_api/dominio/__init__.py
+src/citas_api/dominio/agenda.py
+src/citas_api/dominio/excepciones.py
+src/citas_api/dominio/modelos.py
+src/citas_api/dominio/reglas.py
+src/citas_api/main.py
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 25 files, 36 dependencies.
+-----------------------------------
+
+Capas: api > adaptadores > aplicacion > dominio KEPT
+El dominio no conoce frameworks ni infraestructura KEPT
+La aplicación no depende de frameworks ni infraestructura KEPT
+
+Contracts: 3 kept, 0 broken.
+
+== CÓDIGO DE SALIDA: 0
