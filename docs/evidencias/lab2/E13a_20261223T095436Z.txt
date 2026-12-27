@@ -1,0 +1,14 @@
+== EVIDENCIA E13a · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=ci/gates-go-g2 · commit=7628441 · hora=2026-12-23T09:54:36Z
+== QUÉ DEMUESTRA: G1 en rojo: Trivy bloquea la CVE de python-multipart
+== ORDEN: bash -c gh run view 51302754420 --log-failed | grep -E 'CVE-Total:|ERROR|error|Failed|Missing'; gh pr checks 6
+
+G1 · Build, estilo, arquitectura y pruebas	Estilo (Ruff)	2026-12-23T09:53:38.6978517Z ##[error]tests/caracterizacion/test_caracterizacion_citas.py:3:22: F401 `datetime.datetime` imported but unused
+G1 · Build, estilo, arquitectura y pruebas	Estilo (Ruff)	2026-12-23T09:53:38.6983999Z ##[error]tests/caracterizacion/test_caracterizacion_citas.py:110:32: W292 No newline at end of file
+G1 · Build, estilo, arquitectura y pruebas	Estilo (Ruff)	2026-12-23T09:53:38.6985321Z ##[error]Process completed with exit code 1.
+G1 · SCA (Trivy)	Buscar vulnerabilidades altas y críticas en las dependencias	2026-12-23T09:53:29.9763694Z ##[error]Process completed with exit code 1.
+G1 · Build, estilo, arquitectura y pruebas	fail	26s	https://github.com/jmartinez045-sketch/reservasalud/actions/runs/51302754420/job/158481682370	
+G1 · SCA (Trivy)	fail	17s	https://github.com/jmartinez045-sketch/reservasalud/actions/runs/51302754420/job/158481683013	
+G2 · SonarQube Cloud (Sonar way)	skipping	0	https://github.com/jmartinez045-sketch/reservasalud/actions/runs/51302754420/job/158481991046	
+G1 · SAST (Semgrep)	pass	27s	https://github.com/jmartinez045-sketch/reservasalud/actions/runs/51302754420/job/158481682946	
+
+== CÓDIGO DE SALIDA: 1
