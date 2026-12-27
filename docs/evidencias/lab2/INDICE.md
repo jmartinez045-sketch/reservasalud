@@ -22,4 +22,4 @@
 | E14a | G1: Semgrep detecta SQL construido con un f-string en un fixture temporal | [E14a_20261227T154257Z.txt](E14a_20261227T154257Z.txt) | `ca721fe` |  |
 | E9 | Refactor final: commits en la rama, servicio monolítico ausente y caracterización verde | [E9_20261227T162259Z.txt](E9_20261227T162259Z.txt) | `661799b` |  |
 | E11 | Capas hexagonales y tres contratos de arquitectura en verde | [E11_20261227T162305Z.txt](E11_20261227T162305Z.txt) | `661799b` |  |
-| E15 | Release v1.0.0 contiene el paquete de evidencias y su SHA-256 | [E15_20261227T162353Z.txt](E15_20261227T162353Z.txt) | `1cf52d7` |  |
+| E15 | Release v1.0.0 contiene el paquete de evidencias y su SHA-256 | [E15_20261227T162353Z.txt](E15_20261227T162353Z.txt) | `1cf52d7` | https://github.com/jmartinez045-sketch/reservasalud/releases/tag/v1.0.0 |
