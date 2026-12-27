@@ -1,0 +1,8 @@
+== EVIDENCIA E7b · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=chore/lab2-cierre · commit=ca721fe · hora=2026-12-27T15:23:39Z
+== QUÉ DEMUESTRA: Prueba de regresión confirma que la inyección no devuelve citas
+== ORDEN: ./.venv/bin/pytest -q tests/caracterizacion/test_caracterizacion_citas.py::test_historial_por_telefono_y_comportamiento_heredado_inyeccion
+
+.                                                                        [100%]
+1 passed in 1.39s
+
+== CÓDIGO DE SALIDA: 0

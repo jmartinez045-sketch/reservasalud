@@ -1,0 +1,52 @@
+== EVIDENCIA E12b · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=chore/lab2-cierre · commit=ca721fe · hora=2026-12-27T15:41:36Z
+== QUÉ DEMUESTRA: G0: import-linter bloquea una dependencia prohibida del dominio
+== ORDEN: pre-commit run --files src/citas_api/dominio/_evidencia_import_prohibido.py
+
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check yaml...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+check for merge conflicts................................................Passed
+check for added large files..............................................Passed
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+Detect hardcoded secrets.................................................Passed
+Contratos de arquitectura (import-linter)................................Failed
+- hook id: import-linter
+- exit code: 1
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 16 files, 14 dependencies.
+-----------------------------------
+
+El dominio no conoce frameworks ni infraestructura BROKEN
+
+Contracts: 0 kept, 1 broken.
+
+
+----------------
+Broken contracts
+----------------
+
+El dominio no conoce frameworks ni infraestructura
+--------------------------------------------------
+
+citas_api.dominio is not allowed to import smtplib:
+
+-   citas_api.dominio._evidencia_import_prohibido -> smtplib (l.1)
+
+
+== CÓDIGO DE SALIDA: 1

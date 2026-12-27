@@ -1,0 +1,28 @@
+== EVIDENCIA E12a · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=chore/lab2-cierre · commit=ca721fe · hora=2026-12-27T15:44:44Z
+== QUÉ DEMUESTRA: G0: Gitleaks bloquea un token GitHub sintético en el hook de pre-commit
+== ORDEN: env PATH=/home/elcorrihuela/reservasalud/.venv/bin:/home/elcorrihuela/.local/bin:/home/elcorrihuela/.nvm/versions/node/v22.23.5/bin:/home/elcorrihuela/oracle/sqlcl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Program Files/Common Files/Oracle/Java/javapath:/mnt/c/Program Files (x86)/Common Files/Oracle/Java/java8path:/mnt/c/Program Files (x86)/Common Files/Oracle/Java/javapath:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0/:/mnt/c/WINDOWS/System32/OpenSSH/:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/nodejs/:/mnt/c/Program Files/dotnet/:/mnt/c/Users/pepem/.local/bin:/mnt/c/Users/pepem/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/pepem/AppData/Roaming/npm:/mnt/c/Users/pepem/AppData/Local/Programs/Microsoft VS Code/bin:/mnt/c/Users/pepem/AppData/Local/Programs/DockerDesktop/resources/bin:/mnt/c/Users/pepem/AppData/Local/Programs/Microsoft VS Code/bin/copilot-shim:/snap/bin:/home/elcorrihuela/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node_modules/@vscode/ripgrep-universal/bin/linux-x64:/home/elcorrihuela/.vscode-server/bin/5333c1dd678257d8b3d71cbd683e0923ad2d3d0d/node_modules/@microsoft/copilot-sdk-linux-x64/ripgrep/bin/linux-x64 pre-commit run gitleaks --hook-stage pre-commit --files gitleaks-evidence-test.txt
+
+Detect hardcoded secrets.................................................Failed
+- hook id: gitleaks
+- exit code: 1
+
+○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+Finding:     GITHUB_TOKEN=[1;3;mREDACTED[0m
+Secret:      [1;3;mREDACTED[0m
+RuleID:      github-pat
+Entropy:     4.246439
+File:        gitleaks-evidence-test.txt
+Line:        1
+Fingerprint: gitleaks-evidence-test.txt:github-pat:1
+
+[90m4:44PM[0m [32mINF[0m [1m0 commits scanned.[0m
+[90m4:44PM[0m [32mINF[0m [1mscanned ~54 bytes (54 bytes) in 98.7ms[0m
+[90m4:44PM[0m [33mWRN[0m [1mleaks found: 1[0m
+
+
+== CÓDIGO DE SALIDA: 1

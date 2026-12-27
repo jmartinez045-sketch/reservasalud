@@ -19,4 +19,4 @@ class Franja:
 
 def solapa(a: Franja, b: Franja) -> bool:
     """Indica si dos franjas del mismo profesional coinciden en el tiempo."""
-    return a.profesional_id == b.profesional_id and a.inicio == b.inicio
+    return a.profesional_id == b.profesional_id and a.inicio < b.fin and b.inicio < a.fin

@@ -1,0 +1,18 @@
+== EVIDENCIA E10a · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=chore/lab2-cierre · commit=ca721fe · hora=2026-12-27T15:22:30Z
+== QUÉ DEMUESTRA: Cinco mediciones de las suites de caracterización y unitarias
+== ORDEN: bash scripts/medir_suites.sh
+
+7 passed, 3 deselected in 3.36s
+7 passed, 3 deselected in 3.20s
+7 passed, 3 deselected in 3.19s
+7 passed, 3 deselected in 3.18s
+7 passed, 3 deselected in 3.12s
+3 passed, 7 deselected in 0.96s
+3 passed, 7 deselected in 0.97s
+3 passed, 7 deselected in 0.97s
+3 passed, 7 deselected in 1.07s
+3 passed, 7 deselected in 1.00s
+car 7 pruebas · media 2.235 s · 319.3 ms/prueba
+uni 3 pruebas · media 0.003 s · 1.1 ms/prueba
+
+== CÓDIGO DE SALIDA: 0

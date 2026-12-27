@@ -12,3 +12,11 @@
 | E6 | Refactor de ServicioCitas, SQL parametrizado, Ruff y 10 tests en verde | [E6_20261223T091234Z.txt](E6_20261223T091234Z.txt) | `0932887` |  |
 | E13a | Ejecución G1 roja: Ruff y Trivy fallan; G2 se omite | [E13a_20261223T095436Z.txt](E13a_20261223T095436Z.txt) | `7628441` | https://github.com/jmartinez045-sketch/reservasalud/actions/runs/51302754420 |
 | E13b | G1 y G2 en verde (capturas repetidas del mismo run) | [E13b_20261223T100015Z.txt](E13b_20261223T100015Z.txt), [E13b_20261223T100140Z.txt](E13b_20261223T100140Z.txt) | `6a73cdc` | https://github.com/jmartinez045-sketch/reservasalud/actions/runs/51303744397 |
+| E8 | Revisión IA en chat; auditoría personal pendiente | [E8_revision-ia.md](E8_revision-ia.md) | `ca721fe` |  |
+| E10a | Cinco mediciones de las suites de caracterización y unitarias | [E10a_20261227T152230Z.txt](E10a_20261227T152230Z.txt) | `ca721fe` |  |
+| E10b | Suite unitaria ejecutada sin depender de Docker | [E10b_20261227T152307Z.txt](E10b_20261227T152307Z.txt) | `ca721fe` |  |
+| E7b | Prueba de regresión confirma que la inyección no devuelve citas | [E7b_20261227T152339Z.txt](E7b_20261227T152339Z.txt) | `ca721fe` |  |
+| E7a | Prueba de inyección SQL roja ejecutada contra la versión vulnerable previa al arreglo | [E7a_20261227T153800Z.txt](E7a_20261227T153800Z.txt) | `ca721fe` |  |
+| E12a | G0: Gitleaks bloquea un token GitHub sintético en el hook de pre-commit | [E12a_20261227T154444Z.txt](E12a_20261227T154444Z.txt) | `ca721fe` |  |
+| E12b | G0: import-linter bloquea una dependencia prohibida del dominio | [E12b_20261227T154136Z.txt](E12b_20261227T154136Z.txt) | `ca721fe` |  |
+| E14a | G1: Semgrep detecta SQL construido con un f-string en un fixture temporal | [E14a_20261227T154257Z.txt](E14a_20261227T154257Z.txt) | `ca721fe` |  |

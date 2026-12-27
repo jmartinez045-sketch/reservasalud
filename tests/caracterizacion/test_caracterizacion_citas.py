@@ -2,6 +2,8 @@
 
 from datetime import timedelta
 
+import pytest
+
 from tests.caracterizacion.conftest import dia_laborable, solicitud
 
 
@@ -108,3 +110,83 @@ def test_cancelar_cita_valida_envia_sms_y_rechaza_repetir(cliente, buzon_sms):
 def test_cancelar_inexistente_devuelve_404(cliente):
     r = cliente.delete("/citas/999999")
     assert r.status_code == 404
+
+
+def test_especialidades_devuelve_duraciones_configuradas(cliente):
+    r = cliente.get("/especialidades")
+
+    assert r.status_code == 200
+    assert {item["especialidad"]: item["duracion_min"] for item in r.json()} == {
+        "cardiologia": 45,
+        "dermatologia": 30,
+        "medicina_general": 30,
+    }
+
+
+def test_reservar_rechaza_especialidad_desconocida(cliente):
+    r = cliente.post("/citas", json=solicitud(especialidad="oncologia"))
+
+    assert r.status_code == 422
+    assert r.json()["detail"] == "Especialidad desconocida"
+
+
+def test_reservar_rechaza_paciente_vacio(cliente):
+    r = cliente.post("/citas", json=solicitud(paciente=""))
+
+    assert r.status_code == 422
+    assert r.json()["detail"] == "Faltan datos del paciente"
+
+
+@pytest.mark.parametrize("hora", [7, 20])
+def test_reservar_rechaza_horas_fuera_de_consulta(cliente, hora):
+    inicio = dia_laborable(hora=hora)
+    r = cliente.post("/citas", json=solicitud(inicio=inicio.isoformat()))
+
+    assert r.status_code == 422
+    assert r.json()["detail"] == "Fuera del horario de consulta"
+
+
+def test_historial_no_muestra_citas_de_otro_telefono(cliente):
+    inicio = dia_laborable()
+    r_alta = cliente.post("/citas", json=solicitud(inicio=inicio.isoformat()))
+    assert r_alta.status_code == 201
+
+    r_historial = cliente.get("/pacientes/+34600999888/citas")
+
+    assert r_historial.status_code == 200
+    assert r_historial.json() == []
+
+
+def test_cancelar_actualiza_estado_en_historial(cliente):
+    inicio = dia_laborable(dias_vista=10)
+    telefono = "+34600666777"
+    r_alta = cliente.post("/citas", json=solicitud(telefono=telefono, inicio=inicio.isoformat()))
+    assert r_alta.status_code == 201
+
+    r_cancelar = cliente.delete(f"/citas/{r_alta.json()['id']}")
+    r_historial = cliente.get(f"/pacientes/{telefono}/citas")
+
+    assert r_cancelar.status_code == 204
+    assert r_historial.status_code == 200
+    assert r_historial.json()[0]["estado"] == "cancelada"
+
+
+def test_reservar_asigna_otro_profesional_si_los_intervalos_se_solapan(cliente):
+    inicio = dia_laborable(hora=10)
+    primera = cliente.post(
+        "/citas",
+        json=solicitud(especialidad="cardiologia", inicio=inicio.isoformat()),
+    )
+    segunda_inicio = inicio + timedelta(minutes=30)
+    segunda = cliente.post(
+        "/citas",
+        json=solicitud(
+            telefono="+34600111223",
+            especialidad="cardiologia",
+            inicio=segunda_inicio.isoformat(),
+        ),
+    )
+
+    assert primera.status_code == 201
+    assert segunda.status_code == 201
+    assert segunda.json()["profesional"] != primera.json()["profesional"]

@@ -1,0 +1,8 @@
+== EVIDENCIA E10b · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=chore/lab2-cierre · commit=ca721fe · hora=2026-12-27T15:23:07Z
+== QUÉ DEMUESTRA: Suite unitaria ejecutada sin depender de Docker
+== ORDEN: ./.venv/bin/pytest -q tests/unitarios
+
+...                                                                      [100%]
+3 passed in 0.89s
+
+== CÓDIGO DE SALIDA: 0

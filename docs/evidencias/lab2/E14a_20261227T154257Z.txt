@@ -1,0 +1,50 @@
+== EVIDENCIA E14a · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=chore/lab2-cierre · commit=ca721fe · hora=2026-12-27T15:42:57Z
+== QUÉ DEMUESTRA: G1: Semgrep detecta SQL construido con un f-string en un fixture temporal
+== ORDEN: docker run --rm -v /home/elcorrihuela/reservasalud:/src -w /src semgrep/semgrep:1.186.0 semgrep scan --config p/python --config .semgrep/ --error --metrics=off src
+
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 6 files tracked by git with 152 Code rules:
+  Scanning 6 files with 152 python rules.
+                   
+                   
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+                                              
+    src/citas_api/_evidencia_sql_construida.py
+   ❯❯❱ python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text
+          ❰❰ Blocking ❱❱
+          sqlalchemy.text passes the constructed SQL statement to the database mostly unchanged. This means  
+          that the usual SQL injection protections are not applied and this function is vulnerable to SQL    
+          injection if user input can reach here. Use normal SQLAlchemy operators (such as `or_()`, `and_()`,
+          etc.) to construct SQL.                                                                            
+          Details: https://sg.run/yP1O                                                                       
+                                                                                                             
+            6┆ return sqlalchemy.text(consulta)
+   
+   ❯❯❱ semgrep.sql-construida-con-cadenas
+          ❰❰ Blocking ❱❱
+          SQL construido concatenando o formateando cadenas: riesgo de inyección SQL (CWE-89). Pasad los
+          valores como parámetros con nombre, p. ej. text("... WHERE telefono = :t") y {"t": telefono}. 
+                                                                                                        
+            6┆ return sqlalchemy.text(consulta)
+
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2 (2 blocking)
+ • Rules run: 152
+ • Targets scanned: 6
+ • Parsed lines: ~100.0%
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 152 rules on 6 files: 2 findings.
+
+== CÓDIGO DE SALIDA: 1
