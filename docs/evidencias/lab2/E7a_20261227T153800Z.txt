@@ -1,0 +1,41 @@
+== EVIDENCIA E7a · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=chore/lab2-cierre · commit=ca721fe · hora=2026-12-27T15:38:00Z
+== QUÉ DEMUESTRA: Prueba de inyección SQL roja ejecutada contra la versión vulnerable previa al arreglo
+== ORDEN: bash -c cd /home/elcorrihuela/.copilot/session-state/f293b575-0601-43aa-83e2-c6fcf1aa349f/files/e7a-baseline && /home/elcorrihuela/reservasalud/.venv/bin/pytest -q tests/caracterizacion/test_caracterizacion_citas.py -k inyeccion
+
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_historial_por_telefono_y_comportamiento_heredado_inyeccion ________
+
+cliente = <starlette.testclient.TestClient object at 0x7bb254755430>
+
+    def test_historial_por_telefono_y_comportamiento_heredado_inyeccion(cliente):
+        inicio = dia_laborable(hora=9)
+        telefono = "+34600555666"
+    
+        r_alta = cliente.post(
+            "/citas",
+            json=solicitud(telefono=telefono, inicio=inicio.isoformat()),
+        )
+        assert r_alta.status_code == 201
+    
+        r_hist = cliente.get(f"/pacientes/{telefono}/citas")
+        assert r_hist.status_code == 200
+        citas = r_hist.json()
+        assert len(citas) == 1
+        assert citas[0]["estado"] == "activa"
+    
+        # Tras parametrizar historial, la inyección SQL no devuelve citas de terceros
+        r_sqli = cliente.get("/pacientes/x'%20OR%20'1'='1/citas")
+        assert r_sqli.status_code == 200
+>       assert r_sqli.json() == []
+E       AssertionError: assert [{'id': 1, 'p...:00:00', ...}] == []
+E         
+E         Left contains one more item: {'id': 1, 'profesional': 'Dr. Pablo Santos', 'especialidad': 'dermatologia', 'inicio': '2027-01-04T09:00:00', ...}
+E         Use -v to get more diff
+
+tests/caracterizacion/test_caracterizacion_citas.py:87: AssertionError
+=========================== short test summary info ============================
+FAILED tests/caracterizacion/test_caracterizacion_citas.py::test_historial_por_telefono_y_comportamiento_heredado_inyeccion
+1 failed, 5 deselected in 1.82s
+
+== CÓDIGO DE SALIDA: 1

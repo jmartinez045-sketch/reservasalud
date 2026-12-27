@@ -1,0 +1,10 @@
+== EVIDENCIA E13b · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=ci/gates-go-g2 · commit=6a73cdc · hora=2026-12-23T10:00:15Z
+== QUÉ DEMUESTRA: G1 y G2 en verde: cuatro checks superados
+== ORDEN: gh pr checks 6
+
+G1 · Build, estilo, arquitectura y pruebas	pass	39s	https://github.com/jmartinez045-sketch/reservasalud/actions/runs/51303744397/job/158485097244	
+G1 · SAST (Semgrep)	pass	26s	https://github.com/jmartinez045-sketch/reservasalud/actions/runs/51303744397/job/158485097865	
+G1 · SCA (Trivy)	pass	17s	https://github.com/jmartinez045-sketch/reservasalud/actions/runs/51303744397/job/158485097810	
+G2 · SonarQube Cloud (Sonar way)	pass	49s	https://github.com/jmartinez045-sketch/reservasalud/actions/runs/51303744397/job/158485529172	
+
+== CÓDIGO DE SALIDA: 0

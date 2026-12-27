@@ -1,0 +1,7 @@
+== EVIDENCIA E15 · alumno=E045 · repo=jmartinez045-sketch/reservasalud · rama=chore/lab2-cierre · commit=1cf52d7 · hora=2026-12-27T16:23:53Z
+== QUÉ DEMUESTRA: Release v1.0.0 contiene el paquete de evidencias y su SHA-256
+== ORDEN: gh release view v1.0.0 --json tagName,url,assets
+
+{"assets":[{"apiUrl":"https://api.github.com/repos/jmartinez045-sketch/reservasalud/releases/assets/953206203","contentType":"application/x-gtar","createdAt":"2026-12-27T16:23:47Z","downloadCount":0,"id":"RA_kwDOWDPXXM440MW7","label":"","name":"evidencias-lab2-E045.tar.gz","size":9519,"state":"uploaded","updatedAt":"2026-12-27T16:23:47Z","url":"https://github.com/jmartinez045-sketch/reservasalud/releases/download/v1.0.0/evidencias-lab2-E045.tar.gz"},{"apiUrl":"https://api.github.com/repos/jmartinez045-sketch/reservasalud/releases/assets/953206205","contentType":"application/octet-stream","createdAt":"2026-12-27T16:23:47Z","downloadCount":0,"id":"RA_kwDOWDPXXM440MW9","label":"","name":"evidencias-lab2-E045.tar.gz.sha256","size":94,"state":"uploaded","updatedAt":"2026-12-27T16:23:47Z","url":"https://github.com/jmartinez045-sketch/reservasalud/releases/download/v1.0.0/evidencias-lab2-E045.tar.gz.sha256"}],"tagName":"v1.0.0","url":"https://github.com/jmartinez045-sketch/reservasalud/releases/tag/v1.0.0"}
+
+== CÓDIGO DE SALIDA: 0
